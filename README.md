@@ -1,0 +1,1 @@
+# Accusense-AI-Based-Cost-Effective-Motor-Fault-Indication-System
