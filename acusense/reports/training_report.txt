@@ -1,0 +1,68 @@
+AcuSense training  2026-12-13T12:34:46+00:00  sklearn 1.9.0  pandas 3.0.5
+Loaded industrial_fault_detection_data_1000.csv  shape=(1000, 7)
+Columns and dtypes:
+Timestamp               str
+Vibration (mm/s)    float64
+Temperature (°C)    float64
+Pressure (bar)      float64
+RMS Vibration       float64
+Mean Temp           float64
+Fault Label           int64
+First rows:
+             Timestamp  Vibration (mm/s)  Temperature (°C)  Pressure (bar)  RMS Vibration  Mean Temp  Fault Label
+0  2023-03-10 00:00:00          0.437086         64.810634        7.785117       0.601657  90.561384            1
+1  2023-03-10 00:01:00          0.955643         93.352076        7.740936       0.601657  90.561384            1
+2  2023-03-10 00:02:00          0.758795        119.835667        9.718764       0.601657  90.561384            0
+3  2023-03-10 00:03:00          0.638793        108.577991        7.748639       0.601657  90.561384            1
+4  2023-03-10 00:04:00          0.240417        114.524892        7.815849       0.601657  90.561384            0
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!! WARNING: several vibration column candidates ['Vibration (mm/s)', 'RMS Vibration']; using 'Vibration (mm/s)'. Override if wrong.
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+!!! WARNING: several temperature column candidates ['Temperature (°C)', 'Mean Temp']; using 'Temperature (°C)'. Override if wrong.
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+Using columns: vibration='Vibration (mm/s)', temperature='Temperature (°C)', label='Fault Label'
+Raw label values:
+Fault Label
+0    609
+1    303
+2     88
+ASSUMPTION: 'Vibration (mm/s)' is in mm/s and 'Temperature (°C)' is in deg C. The CSV does not prove it - check the dataset page.
+
+=== Cleaning ===
+Dropped 0 rows with NaN/non-numeric values (1000 -> 1000)
+Dropped 0 duplicate rows (1000 -> 1000)
+
+=== Class balance (after cleaning) ===
+  class 0 (No fault): 609 rows (60.9 %)
+  class 1 (Bearing fault): 303 rows (30.3 %)
+  class 2 (Overheating): 88 rows (8.8 %)
+
+=== Split: train=800 test=200 (stratified 80/20, seed 42) ===
+
+=== 5-fold stratified CV on the training set (metric: macro-F1) ===
+  LogisticRegression   macro-F1 = 0.2854 +/- 0.0231   folds=[0.286, 0.243, 0.31, 0.3, 0.289]
+  RandomForest         macro-F1 = 0.3451 +/- 0.0287   folds=[0.389, 0.317, 0.31, 0.351, 0.357]
+  GradientBoosting     macro-F1 = 0.3239 +/- 0.0186   folds=[0.337, 0.334, 0.294, 0.31, 0.344]
+Selected: RandomForest
+
+=== Test-set evaluation (evaluated once) ===
+Accuracy: 0.4450   Macro-F1: 0.3279
+               precision    recall  f1-score   support
+
+     No fault      0.633     0.508     0.564       122
+Bearing fault      0.321     0.433     0.369        60
+  Overheating      0.048     0.056     0.051        18
+
+     accuracy                          0.445       200
+    macro avg      0.334     0.332     0.328       200
+ weighted avg      0.487     0.445     0.459       200
+
+Confusion matrix (rows = true, cols = predicted; order: No fault, Bearing fault, Overheating)
+[[62 47 13]
+ [27 26  7]
+ [ 9  8  1]]
+
+Saved model bundle -> acusense_model.joblib
+Saved confusion matrix -> reports\confusion_matrix.png
+REMINDER: this model describes the dataset's machine, not your rig. Record healthy/fault runs with the dashboard and retrain with --extra-csv.

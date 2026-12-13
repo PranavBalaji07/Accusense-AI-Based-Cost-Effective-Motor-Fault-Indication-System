@@ -1,0 +1,2 @@
+VibrationRMS,VibrationPeak,CrestFactor,FinalTemperature_C,MaximumTemperatureRise_C,ConditionState
+0.345378271631335,0.753231323538746,2.18088798690487,32.8457201897464,2.84572018974635,WARNING - investigate vibration/temperature
