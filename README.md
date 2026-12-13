@@ -4,6 +4,9 @@ ESP32-S3 node that measures vibration (MPU6050), temperature (DS18B20) and RPM (
 applies local safety rules (it can open a solid-state relay) and streams one CSV line per
 window over USB. A Python/Tkinter dashboard runs an ML model on those lines and shows
 **No fault / Bearing fault / Overheating**.
+Yotutbe Link: https://www.youtube.com/watch?v=GCtqucjKgm0&t=96s
+Google Drive Link : https://drive.google.com/drive/folders/1jTgE6i6YhtOvL7C7clA1WwjiXJKafYvS
+
 
 > **Student prototype – NOT a safety-rated system.** It is not certified to any standard.
 > The mains-rated hardware e-stop is the only real protection. All thresholds are
